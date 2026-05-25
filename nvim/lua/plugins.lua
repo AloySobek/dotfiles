@@ -232,6 +232,87 @@ require("lazy").setup({
         end
     },
     {
+        "yetone/avante.nvim",
+        event = "VeryLazy",
+        version = false,
+        build = "make",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "MunifTanjim/nui.nvim",
+            "nvim-tree/nvim-web-devicons",
+            "stevearc/dressing.nvim",
+            {
+                "MeanderingProgrammer/render-markdown.nvim",
+                opts = {
+                    file_types = { "markdown", "Avante" },
+                },
+                ft = { "markdown", "Avante" },
+            },
+        },
+        opts = {
+            provider = "codex",
+            acp_providers = {
+                codex = {
+                    command = "codex-acp",
+                    args = {},
+                    env = {
+                        NODE_NO_WARNINGS = "1",
+                    },
+                },
+            },
+            windows = {
+                position = "right",
+                width = 40,
+                wrap = true,
+            },
+            behaviour = {
+                auto_suggestions = false,
+                auto_set_highlight_group = true,
+                auto_set_keymaps = false,
+                auto_apply_diff_after_generation = false,
+                support_paste_from_clipboard = true,
+            },
+        },
+        keys = {
+            {
+                "<leader>at",
+                "<cmd>AvanteToggle<cr>",
+                desc = "Avante: Toggle panel",
+                mode = { "n", "v" },
+            },
+            {
+                "<leader>aa",
+                "<cmd>AvanteAsk<cr>",
+                desc = "Avante: Ask",
+                mode = { "n", "v" },
+            },
+            {
+                "<leader>ae",
+                "<cmd>AvanteEdit<cr>",
+                desc = "Avante: Edit selection",
+                mode = { "n", "v" },
+            },
+            {
+                "<leader>ar",
+                "<cmd>AvanteRefresh<cr>",
+                desc = "Avante: Refresh",
+                mode = "n",
+            },
+            {
+                "<leader>as",
+                "<cmd>AvanteStop<cr>",
+                desc = "Avante: Stop generation",
+                mode = "n",
+            },
+            {
+                "<leader>af",
+                "<cmd>AvanteFocus<cr>",
+                desc = "Avante: Focus panel",
+                mode = "n",
+            },
+        },
+    },
+    {
         "EdenEast/nightfox.nvim",
         config = function()
             require("nightfox").setup({ options = { transparent = true } })
